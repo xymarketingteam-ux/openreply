@@ -2035,32 +2035,31 @@ describe("DM Worker — links written in the message (default)", () => {
   });
 
   it.each([
-    ["here you go {link}", /^here you go https?:\/\/\S+\/r\/site\?r=\S+$/],
-    ["here you go", /^here you go\nhttps?:\/\/\S+\/r\/site\?r=\S+$/],
+    ["here you go {link}", "here you go https://xypackcn.com"],
+    ["here you go", "here you go\nhttps://xypackcn.com"],
+    ["here you go https://xypackcn.com/", "here you go https://xypackcn.com/"],
   ])("comment DM %j shows the link exactly once, with no button", async (dmMessage, expected) => {
     mockPrisma.automation.findMany.mockResolvedValue([{ ...mockAutomation, dmMessage, trackedLinks: [link] }]);
     await getProcessor()(createMockJob());
     expect(mockSendPrivateReplyWithLinkButton).not.toHaveBeenCalled();
     expect(mockSendPrivateReply).toHaveBeenCalledTimes(1);
     const text = mockSendPrivateReply.mock.calls[0][3];
-    expect(text).toMatch(expected);
-    expect(text.match(/\/r\/site/g)).toHaveLength(1);
+    expect(text).toBe(expected);
   });
 
   it("includes every link of a two-link campaign", async () => {
     mockPrisma.automation.findMany.mockResolvedValue([
-      { ...mockAutomation, dmMessage: "hi {link}", trackedLinks: [link, { ...link, slug: "two" }] },
+      { ...mockAutomation, dmMessage: "hi {link}", trackedLinks: [link, { ...link, slug: "two", destinationUrl: "https://xypackcn.com/bags" }] },
     ]);
     await getProcessor()(createMockJob());
     const text = mockSendPrivateReply.mock.calls[0][3];
-    expect(text).toContain("/r/site");
-    expect(text).toContain("/r/two");
+    expect(text).toBe("hi https://xypackcn.com\nhttps://xypackcn.com/bags");
   });
 
   it("writes the link in the DM sent after a button tap too", async () => {
     mockPrisma.automation.findFirst.mockResolvedValue({ ...mockAutomation, dmMessage: "here {link}", trackedLinks: [link] });
     await getProcessor()(createMockPostbackJob());
     expect(mockSendDirectMessageWithLinkButton).not.toHaveBeenCalled();
-    expect(mockSendDirectMessage.mock.calls[0][3]).toContain("/r/site");
+    expect(mockSendDirectMessage.mock.calls[0][3]).toBe("here https://xypackcn.com");
   });
 });

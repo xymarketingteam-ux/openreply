@@ -176,6 +176,28 @@ function linkButtonsEnabled(): boolean {
   return process.env.DM_LINK_BUTTONS === "on";
 }
 
+/** "https://site.com/" reads better as "https://site.com". */
+function cleanUrl(url: string): string {
+  return /^https?:\/\/[^/?#]+\/$/i.test(url) ? url.slice(0, -1) : url;
+}
+
+/**
+ * The message with the campaign's own URLs written in it, untracked: {link}
+ * becomes the primary URL, and any URL the text does not contain is added on
+ * its own line.
+ */
+function renderWithCleanLinks(
+  message: string,
+  commenterName: string | null | undefined,
+  trackedLinks: { destinationUrl: string }[]
+): string {
+  const urls = trackedLinks.map((link) => cleanUrl(link.destinationUrl));
+  let text = message.replace(/\{username\}/gi, () => commenterName ?? "there");
+  if (urls.length > 0) text = text.replace(/\{link\}/gi, () => urls[0]);
+  const missing = urls.filter((url) => !text.includes(url));
+  return [text.trim(), ...missing].filter(Boolean).join("\n");
+}
+
 /**
  * Text with the links written in it, also used when Meta rejects the button
  * template: render the primary link
@@ -189,6 +211,10 @@ function buildInlineLinkFallback(
   bodyText: string,
   recipientToken: string
 ): string {
+  // People see this URL, so it is the campaign's own address; tracked URLs
+  // only go inside buttons (and their fallback).
+  if (!linkButtonsEnabled())
+    return renderWithCleanLinks(message, commenterName, trackedLinks);
   const base =
     renderMessageWithTracking({
       message,
@@ -332,6 +358,12 @@ export function oldCommentReplyText(
     arabic && arabic !== automation.dmMessage.trim()
       ? `${automation.dmMessage}\n\n${arabic}`
       : automation.dmMessage;
+  if (!linkButtonsEnabled())
+    return renderWithCleanLinks(
+      message,
+      commenterName ? `@${commenterName}` : null,
+      automation.trackedLinks ?? []
+    );
   return renderMessageWithTracking({
     message,
     commenterName: commenterName ? `@${commenterName}` : null,
