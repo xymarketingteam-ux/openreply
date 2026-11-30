@@ -4,7 +4,9 @@
       "workers": {
         "app/login/page": {
           "moduleId": 39681,
-          "async": true
+          "async": true,
+          "exportedName": "setLocale",
+          "filename": "lib/i18n/actions.ts"
         }
       },
       "exportedName": "setLocale",
@@ -14,7 +16,9 @@
       "workers": {
         "app/login/page": {
           "moduleId": 39681,
-          "async": true
+          "async": true,
+          "exportedName": "$$RSC_SERVER_ACTION_0",
+          "filename": "app/login/page.tsx"
         }
       },
       "exportedName": "$$RSC_SERVER_ACTION_0",

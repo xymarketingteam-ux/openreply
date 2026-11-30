@@ -1,1 +1,0 @@
-(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,33974,i=>{"use strict";var t=i.i(43476),e=i.i(54649),d=i.i(18566),u=i.i(66620);i.s(["default",0,function(){let i,a=(0,e.c)(2),c=(0,d.useParams)();return a[0]!==c.id?(i=(0,t.jsx)(u.default,{mode:"edit",campaignId:c.id}),a[0]=c.id,a[1]=i):i=a[1],i}])}]);

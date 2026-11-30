@@ -7,28 +7,9 @@
   "segmentPaths": [
     "/_tree",
     "/_full",
-    "/instagram-comment-to-dm-templates/__PAGE__"
-  ],
-  "prefetchHints": {
-    "hints": 64,
-    "slots": {
-      "children": {
-        "hints": 96,
-        "slots": {
-          "children": {
-            "hints": 160,
-            "slots": null
-          }
-        }
-      }
-    }
-  },
-  "routeCache": {
-    "key": "/route-cache/APP_PAGE/797258921fa21ccd7fbde2adae41e514594a611cbf2012dab14233f3f30a239d/$/instagram-comment-to-dm-templates",
-    "owner": {
-      "kind": "APP_PAGE",
-      "sourceRoute": "/instagram-comment-to-dm-templates/page"
-    },
-    "isFallback": false
-  }
+    "/instagram-comment-to-dm-templates/__PAGE__",
+    "/instagram-comment-to-dm-templates",
+    "/_index",
+    "/_head"
+  ]
 }

@@ -4,7 +4,9 @@
       "workers": {
         "app/(dashboard)/automations/new/page": {
           "moduleId": 98808,
-          "async": false
+          "async": false,
+          "exportedName": "setLocale",
+          "filename": "lib/i18n/actions.ts"
         }
       },
       "exportedName": "setLocale",

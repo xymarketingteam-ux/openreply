@@ -5,8 +5,5 @@
   "lowPriorityFiles": [],
   "rootMainFiles": [],
   "pages": {},
-  "ampFirstPages": [],
-  "rootMainFilesTree": {},
-  "pagesChunkGroupBootstrapParams": {},
-  "chunkLoadingGlobal": "TURBOPACK"
+  "ampFirstPages": []
 }

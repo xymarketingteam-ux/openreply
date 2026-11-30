@@ -4,7 +4,9 @@
       "workers": {
         "app/(dashboard)/integrations/page": {
           "moduleId": 60593,
-          "async": false
+          "async": false,
+          "exportedName": "setLocale",
+          "filename": "lib/i18n/actions.ts"
         }
       },
       "exportedName": "setLocale",

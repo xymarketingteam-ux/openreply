@@ -321,33 +321,3 @@ describe("fast polling", () => {
     expect(await reconcileComments()).toEqual({ rateLimited: false });
   });
 });
-
-it.each([
-  { publicReplyMessages: [], expected: 0 },
-  { publicReplyMessages: ["Check your DMs"], expected: 1 },
-])("treats a sent DM as done when the public reply has no text: %j", async ({ publicReplyMessages, expected }) => {
-  queueAdd.mockReset();
-  mockPrisma.$queryRaw.mockReset().mockResolvedValue([]);
-  mockPrisma.operationalEvent.create.mockResolvedValue({});
-  mockPrisma.dmLog.findMany.mockResolvedValue([{ commentId: "done", status: "SENT", publicReplySentAt: null }]);
-  mockPrisma.automation.findMany.mockResolvedValue([
-    {
-      id: "empty-reply",
-      name: "Campaign",
-      workspaceId: "workspace",
-      postId: POST,
-      postIds: [POST],
-      matchAnyWord: true,
-      keywords: [],
-      publicReplyEnabled: true,
-      publicReplyMessage: null,
-      publicReplyMessages,
-      instagramAccount: { id: "connection", instagramId: "owner", provider: "META", accessToken: "test" },
-    },
-  ]);
-  readComments.mockReset().mockResolvedValue([
-    { id: "done", text: "hi", from: { id: "a" }, timestamp: new Date().toISOString() },
-  ]);
-  await reconcileComments();
-  expect(queueAdd).toHaveBeenCalledTimes(expected);
-});

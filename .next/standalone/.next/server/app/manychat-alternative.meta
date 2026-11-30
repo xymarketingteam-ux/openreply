@@ -7,28 +7,9 @@
   "segmentPaths": [
     "/_tree",
     "/_full",
-    "/manychat-alternative/__PAGE__"
-  ],
-  "prefetchHints": {
-    "hints": 64,
-    "slots": {
-      "children": {
-        "hints": 96,
-        "slots": {
-          "children": {
-            "hints": 160,
-            "slots": null
-          }
-        }
-      }
-    }
-  },
-  "routeCache": {
-    "key": "/route-cache/APP_PAGE/ff813d8e38f06beab13f005c14b8eb9e1eaac9a79f68f922a0b514902b2d1179/$/manychat-alternative",
-    "owner": {
-      "kind": "APP_PAGE",
-      "sourceRoute": "/manychat-alternative/page"
-    },
-    "isFallback": false
-  }
+    "/manychat-alternative/__PAGE__",
+    "/manychat-alternative",
+    "/_index",
+    "/_head"
+  ]
 }

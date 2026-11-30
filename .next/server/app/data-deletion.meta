@@ -7,28 +7,9 @@
   "segmentPaths": [
     "/_tree",
     "/_full",
-    "/data-deletion/__PAGE__"
-  ],
-  "prefetchHints": {
-    "hints": 64,
-    "slots": {
-      "children": {
-        "hints": 96,
-        "slots": {
-          "children": {
-            "hints": 160,
-            "slots": null
-          }
-        }
-      }
-    }
-  },
-  "routeCache": {
-    "key": "/route-cache/APP_PAGE/92fb28a34495087be7060120ada7a1f79f72712c566205e117c275b21ca541b3/$/data-deletion",
-    "owner": {
-      "kind": "APP_PAGE",
-      "sourceRoute": "/data-deletion/page"
-    },
-    "isFallback": false
-  }
+    "/data-deletion/__PAGE__",
+    "/data-deletion",
+    "/_index",
+    "/_head"
+  ]
 }

@@ -7,28 +7,9 @@
   "segmentPaths": [
     "/_tree",
     "/_full",
-    "/templates/__PAGE__"
-  ],
-  "prefetchHints": {
-    "hints": 64,
-    "slots": {
-      "children": {
-        "hints": 96,
-        "slots": {
-          "children": {
-            "hints": 160,
-            "slots": null
-          }
-        }
-      }
-    }
-  },
-  "routeCache": {
-    "key": "/route-cache/APP_PAGE/a7c26d648b483aa11170c9b8a62df169aeda67d541d53d7230c19a8e9a16b530/$/templates",
-    "owner": {
-      "kind": "APP_PAGE",
-      "sourceRoute": "/templates/page"
-    },
-    "isFallback": false
-  }
+    "/templates/__PAGE__",
+    "/templates",
+    "/_index",
+    "/_head"
+  ]
 }
