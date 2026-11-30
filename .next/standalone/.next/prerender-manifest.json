@@ -2,6 +2,10 @@
   "version": 4,
   "routes": {
     "/": {
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 41661,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -27,6 +31,10 @@
       ]
     },
     "/_global-error": {
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 9567,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -52,6 +60,10 @@
     },
     "/_not-found": {
       "initialStatus": 404,
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 10675,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -76,6 +88,10 @@
       ]
     },
     "/comment-link-automation": {
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 31664,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -100,6 +116,10 @@
       ]
     },
     "/data-deletion": {
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 13106,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -129,6 +149,9 @@
         "content-type": "image/x-icon",
         "x-next-cache-tags": "_N_T_/layout,_N_T_/favicon.ico/layout,_N_T_/favicon.ico/route,_N_T_/favicon.ico"
       },
+      "routeType": "route",
+      "response": "complete",
+      "compute": "static",
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -153,6 +176,10 @@
       ]
     },
     "/instagram-comment-to-dm-templates": {
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 31639,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -177,6 +204,10 @@
       ]
     },
     "/instagram-dm-automation-agencies": {
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 31940,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -206,6 +237,9 @@
         "content-type": "application/manifest+json",
         "x-next-cache-tags": "_N_T_/layout,_N_T_/manifest.webmanifest/layout,_N_T_/manifest.webmanifest/route,_N_T_/manifest.webmanifest"
       },
+      "routeType": "route",
+      "response": "complete",
+      "compute": "static",
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -230,6 +264,10 @@
       ]
     },
     "/manychat-alternative": {
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 32413,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -254,6 +292,10 @@
       ]
     },
     "/meta-review": {
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 13288,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -278,6 +320,10 @@
       ]
     },
     "/privacy": {
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 15310,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -302,6 +348,10 @@
       ]
     },
     "/templates": {
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 73008,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -326,6 +376,10 @@
       ]
     },
     "/templates/beauty-price-list": {
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 31908,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -350,6 +404,10 @@
       ]
     },
     "/templates/course-webinar": {
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 31857,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -374,6 +432,10 @@
       ]
     },
     "/templates/creator-media-kit": {
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 31849,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -398,6 +460,10 @@
       ]
     },
     "/templates/dtc-product-link": {
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 31809,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -422,6 +488,10 @@
       ]
     },
     "/templates/event-rsvp": {
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 31619,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -446,6 +516,10 @@
       ]
     },
     "/templates/fitness-plan": {
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 31912,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -470,6 +544,10 @@
       ]
     },
     "/templates/real-estate-lead-form": {
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 31904,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -494,6 +572,10 @@
       ]
     },
     "/templates/restaurant-menu": {
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 31739,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -518,6 +600,10 @@
       ]
     },
     "/terms": {
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 13699,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -544,6 +630,9 @@
   },
   "dynamicRoutes": {
     "/templates/[slug]": {
+      "routeType": "page",
+      "response": "empty",
+      "compute": "blocking",
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -574,8 +663,8 @@
   },
   "notFoundRoutes": [],
   "preview": {
-    "previewModeId": "9d4005fe7b94ea473c3946ec972c8acc",
-    "previewModeSigningKey": "36c3a4ea63cd3e8c8040e5782b79d3df03e53d97daa32fa9edbfb50abc2d69f1",
-    "previewModeEncryptionKey": "42a432be2d0218ed6ae0ff8b42f2e4e5fdf64d541084b3dbea1129b7b7734673"
+    "previewModeId": "94f42ff05f056681aa0fae1136e72a5c",
+    "previewModeSigningKey": "ed4cd348a680b2d7fc900fd3c7cb250a459c049c487e734773a5ea439f780f25",
+    "previewModeEncryptionKey": "a16160f1a658b94ead1a9ab90e6a5b2388f4b7b06b394c2acb87272546b739bc"
   }
 }

@@ -7,9 +7,28 @@
   "segmentPaths": [
     "/_tree",
     "/_full",
-    "/meta-review/__PAGE__",
-    "/meta-review",
-    "/_index",
-    "/_head"
-  ]
+    "/meta-review/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/26c85d5463f3ac3ab4cbb02f1a23f82e0d69f68f755b814e5174c3ab490705ca/$/meta-review",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/meta-review/page"
+    },
+    "isFallback": false
+  }
 }

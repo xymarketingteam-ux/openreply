@@ -1,12 +1,10 @@
 {
   "node": {
-    "403bedeadf326cf753e94ed9ce684505fad39e6eab": {
+    "40cd29995fe74f2f4f61ea16023145e06b9f16d929": {
       "workers": {
         "app/(dashboard)/overview/page": {
           "moduleId": 43455,
-          "async": false,
-          "exportedName": "setLocale",
-          "filename": "lib/i18n/actions.ts"
+          "async": false
         }
       },
       "exportedName": "setLocale",

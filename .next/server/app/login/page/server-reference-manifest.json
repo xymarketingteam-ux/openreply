@@ -1,24 +1,20 @@
 {
   "node": {
-    "403bedeadf326cf753e94ed9ce684505fad39e6eab": {
+    "40cd29995fe74f2f4f61ea16023145e06b9f16d929": {
       "workers": {
         "app/login/page": {
           "moduleId": 39681,
-          "async": true,
-          "exportedName": "setLocale",
-          "filename": "lib/i18n/actions.ts"
+          "async": true
         }
       },
       "exportedName": "setLocale",
       "filename": "lib/i18n/actions.ts"
     },
-    "60c181b375fcf1e812d736557e1c1b40818675b51f": {
+    "60008bad37ff01b7c0dad864496a0e5eea63dd049a": {
       "workers": {
         "app/login/page": {
           "moduleId": 39681,
-          "async": true,
-          "exportedName": "$$RSC_SERVER_ACTION_0",
-          "filename": "app/login/page.tsx"
+          "async": true
         }
       },
       "exportedName": "$$RSC_SERVER_ACTION_0",

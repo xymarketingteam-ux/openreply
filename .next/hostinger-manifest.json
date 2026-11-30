@@ -36,6 +36,7 @@
     "postgres-interval",
     "react",
     "react-dom",
+    "semver",
     "sharp",
     "split2",
     "styled-jsx",

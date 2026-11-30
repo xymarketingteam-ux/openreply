@@ -7,10 +7,33 @@
   "segmentPaths": [
     "/_tree",
     "/_full",
-    "/templates/$d$slug/__PAGE__",
-    "/templates/$d$slug",
-    "/templates",
-    "/_index",
-    "/_head"
-  ]
+    "/templates/$d$slug/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/b2674fc8d0b2235ec6165397b15f22a094dd255aede7db5141355f07093d0910/$/templates/creator-media-kit",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/templates/[slug]/page"
+    },
+    "isFallback": false
+  }
 }

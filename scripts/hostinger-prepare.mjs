@@ -23,7 +23,11 @@ function collectLinks(dir, base) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
     if (e.isSymbolicLink()) {
-      const pkg = path.relative(rootNm, fs.realpathSync(p)).split(path.sep).join("/");
+      // Older Next.js links into the root node_modules, 16.4+ into the standalone one.
+      const target = fs.realpathSync(p);
+      const inStandalone = !path.relative(path.join(sa, "node_modules"), target).startsWith("..");
+      const linkRoot = inStandalone ? path.join(sa, "node_modules") : rootNm;
+      const pkg = path.relative(linkRoot, target).split(path.sep).join("/");
       if (pkg.startsWith("..")) throw new Error(`Unexpected link target for ${p}`);
       if (base) links.push({ link: path.relative(base, p).split(path.sep).join("/"), pkg });
       fs.rmSync(p, { recursive: true, force: true });
