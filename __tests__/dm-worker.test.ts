@@ -228,6 +228,8 @@ function createMockPostbackJob(
 
 beforeEach(() => {
   vi.clearAllMocks();
+  // Most link tests cover the button path; inline links have their own block.
+  process.env.DM_LINK_BUTTONS = "on";
   mockPrisma.postbackDelivery.create.mockReset().mockResolvedValue({});
   mockPrisma.postbackDelivery.delete.mockReset().mockResolvedValue({});
 
@@ -2023,5 +2025,42 @@ describe("oldCommentReplyText", () => {
       oldCommentReplyText({ dmMessage: "Hi {username}", dmMessageAr: "مرحبا {username}" }, "sam")
     ).toBe("Hi @sam\n\nمرحبا @sam");
     expect(oldCommentReplyText({ dmMessage: "Hi", dmMessageAr: " Hi " }, "sam")).toBe("Hi");
+  });
+});
+
+describe("DM Worker — links written in the message (default)", () => {
+  const link = { slug: "site", label: null, destinationUrl: "https://xypackcn.com/" };
+  beforeEach(() => {
+    delete process.env.DM_LINK_BUTTONS;
+  });
+
+  it.each([
+    ["here you go {link}", /^here you go https?:\/\/\S+\/r\/site\?r=\S+$/],
+    ["here you go", /^here you go\nhttps?:\/\/\S+\/r\/site\?r=\S+$/],
+  ])("comment DM %j shows the link exactly once, with no button", async (dmMessage, expected) => {
+    mockPrisma.automation.findMany.mockResolvedValue([{ ...mockAutomation, dmMessage, trackedLinks: [link] }]);
+    await getProcessor()(createMockJob());
+    expect(mockSendPrivateReplyWithLinkButton).not.toHaveBeenCalled();
+    expect(mockSendPrivateReply).toHaveBeenCalledTimes(1);
+    const text = mockSendPrivateReply.mock.calls[0][3];
+    expect(text).toMatch(expected);
+    expect(text.match(/\/r\/site/g)).toHaveLength(1);
+  });
+
+  it("includes every link of a two-link campaign", async () => {
+    mockPrisma.automation.findMany.mockResolvedValue([
+      { ...mockAutomation, dmMessage: "hi {link}", trackedLinks: [link, { ...link, slug: "two" }] },
+    ]);
+    await getProcessor()(createMockJob());
+    const text = mockSendPrivateReply.mock.calls[0][3];
+    expect(text).toContain("/r/site");
+    expect(text).toContain("/r/two");
+  });
+
+  it("writes the link in the DM sent after a button tap too", async () => {
+    mockPrisma.automation.findFirst.mockResolvedValue({ ...mockAutomation, dmMessage: "here {link}", trackedLinks: [link] });
+    await getProcessor()(createMockPostbackJob());
+    expect(mockSendDirectMessageWithLinkButton).not.toHaveBeenCalled();
+    expect(mockSendDirectMessage.mock.calls[0][3]).toContain("/r/site");
   });
 });

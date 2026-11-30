@@ -168,7 +168,17 @@ function buildLinkButtons(
 }
 
 /**
- * Fallback text when Meta rejects the button template: render the primary link
+ * Whether links go out as "Open link" buttons. Off by default: some Instagram
+ * views show only a button message's text, so the link inside the button is
+ * never seen. Links are then written in the message itself.
+ */
+function linkButtonsEnabled(): boolean {
+  return process.env.DM_LINK_BUTTONS === "on";
+}
+
+/**
+ * Text with the links written in it, also used when Meta rejects the button
+ * template: render the primary link
  * inline, then append any extra tracked URLs on their own lines so no link is
  * lost.
  */
@@ -186,9 +196,10 @@ function buildInlineLinkFallback(
       trackedLinks,
       recipientToken,
     }) || bodyText;
+  // A message without {link} still has to carry the primary link.
   const extraUrls = trackedLinks
-    .slice(1)
-    .map((link) => buildTrackedUrl(link.slug, undefined, recipientToken));
+    .map((link) => buildTrackedUrl(link.slug, undefined, recipientToken))
+    .filter((url, index) => index > 0 || !base.includes(url));
   return extraUrls.length > 0 ? `${base}\n${extraUrls.join("\n")}` : base;
 }
 
@@ -238,6 +249,21 @@ async function sendRevealDirectMessage({
       commenterName,
     }) || "Here's your link:";
   const recipientToken = hashRecipientId(userId);
+  if (!linkButtonsEnabled()) {
+    await sendDirectMessage({
+      context: accessToken,
+      instagramAccountId: automation.instagramAccount.instagramId,
+      userId: userId,
+      message: buildInlineLinkFallback(
+        automation.dmMessage,
+        commenterName,
+        automation.trackedLinks,
+        bodyText,
+        recipientToken
+      ),
+    });
+    return;
+  }
   const buttons = buildLinkButtons(
     automation.trackedLinks,
     automation.linkButtonLabel,
@@ -871,6 +897,20 @@ async function processComment(job: Job<ProcessCommentJob>): Promise<void> {
           text: promptText,
           buttonTitle: automation.followPromptButtonLabel || "i'm following",
           payload: `followcheck:${automation.id}`,
+          postId: mediaId,
+        });
+      } else if (automation.trackedLinks.length > 0 && !linkButtonsEnabled()) {
+        await sendPrivateReply({
+          context: accessToken,
+          instagramAccountId: automation.instagramAccount.instagramId,
+          commentId: commentId,
+          message: buildInlineLinkFallback(
+            automation.dmMessage,
+            commenterName,
+            automation.trackedLinks,
+            "Here's your link:",
+            hashRecipientId(commenterId)
+          ),
           postId: mediaId,
         });
       } else if (automation.trackedLinks.length > 0) {
