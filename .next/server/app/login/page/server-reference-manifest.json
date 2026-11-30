@@ -1,6 +1,6 @@
 {
   "node": {
-    "40b359c70d6dc65cf28a3ab2b28f1d0eadf89b687a": {
+    "403bedeadf326cf753e94ed9ce684505fad39e6eab": {
       "workers": {
         "app/login/page": {
           "moduleId": 39681,
@@ -12,7 +12,7 @@
       "exportedName": "setLocale",
       "filename": "lib/i18n/actions.ts"
     },
-    "608fb414493e541260b3571c0521232617acf4104f": {
+    "60c181b375fcf1e812d736557e1c1b40818675b51f": {
       "workers": {
         "app/login/page": {
           "moduleId": 39681,
