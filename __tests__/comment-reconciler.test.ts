@@ -273,3 +273,51 @@ describe("old-comment sweep (past the 7-day DM window)", () => {
     expect(queueAdd.mock.calls.filter(([, d]) => d.publicOnly)).toHaveLength(0);
   });
 });
+
+describe("fast polling", () => {
+  beforeEach(() => {
+    queueAdd.mockReset();
+    readComments.mockReset();
+    mockPrisma.$queryRaw.mockReset().mockResolvedValue([]);
+    mockPrisma.operationalEvent.create.mockResolvedValue({});
+    mockPrisma.dmLog.findMany.mockResolvedValue([]);
+    mockPrisma.automation.findMany.mockResolvedValue([
+      {
+        id: "fast-campaign",
+        name: "Campaign",
+        workspaceId: "workspace",
+        postId: POST,
+        postIds: [POST],
+        matchAnyWord: true,
+        keywords: [],
+        publicReplyEnabled: true,
+        instagramAccount: { id: "connection", instagramId: "owner", provider: "META", accessToken: "test" },
+      },
+    ]);
+    readComments.mockResolvedValue([
+      { id: "fast-1", text: "price", from: { id: "a" }, timestamp: new Date().toISOString() },
+    ]);
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("enqueues a comment once per guard window, then allows a retry", async () => {
+    vi.useFakeTimers();
+    await reconcileComments({ requeueAfterMs: 60_000 });
+    vi.advanceTimersByTime(5_000);
+    await reconcileComments({ requeueAfterMs: 60_000 });
+    expect(queueAdd).toHaveBeenCalledTimes(1);
+    vi.advanceTimersByTime(60_000);
+    await reconcileComments({ requeueAfterMs: 60_000 });
+    expect(queueAdd).toHaveBeenCalledTimes(2);
+  });
+
+  it("reports a Meta rate limit, but not an ordinary error", async () => {
+    const { MetaApiError } = await import("@/lib/instagram/provider");
+    readComments.mockRejectedValueOnce(new MetaApiError(80002, undefined, undefined, "too many calls"));
+    expect(await reconcileComments()).toEqual({ rateLimited: true });
+    readComments.mockRejectedValueOnce(new MetaApiError(1, undefined, undefined, "unknown"));
+    expect(await reconcileComments()).toEqual({ rateLimited: false });
+  });
+});

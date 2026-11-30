@@ -1975,15 +1975,16 @@ describe("DM Worker — comments older than the 7-day DM window", () => {
     expect(mockReserveDMSlot).not.toHaveBeenCalled();
     expect(mockPrisma.dmLog.upsert).toHaveBeenCalledWith(
       expect.objectContaining({
-        create: expect.objectContaining({ status: "FAILED", errorMessage: expect.stringContaining("older than 7 days") }),
+        create: expect.objectContaining({ status: "PENDING", errorMessage: expect.stringContaining("older than 7 days") }),
       })
     );
     expect(mockPrisma.dmLog.update).toHaveBeenCalledWith(
-      expect.objectContaining({ data: expect.objectContaining({ publicReplySentAt: expect.any(Date) }) })
+      expect.objectContaining({ data: expect.objectContaining({ status: "PUBLIC_REPLY", publicReplySentAt: expect.any(Date) }) })
     );
   });
 
   it.each([
+    { status: "PUBLIC_REPLY", publicReplySentAt: null, publicReplyDeliveryUnconfirmed: false },
     { status: "SENT", publicReplySentAt: null, publicReplyDeliveryUnconfirmed: false },
     { status: "FAILED", publicReplySentAt: new Date(), publicReplyDeliveryUnconfirmed: false },
     { status: "FAILED", publicReplySentAt: null, publicReplyDeliveryUnconfirmed: true },
@@ -2010,7 +2011,7 @@ describe("DM Worker — comments older than the 7-day DM window", () => {
     );
     await getProcessor()(oldJob());
     expect(mockPrisma.dmLog.update).toHaveBeenCalledWith(
-      expect.objectContaining({ data: expect.objectContaining({ publicReplyError: expect.any(String) }) })
+      expect.objectContaining({ data: expect.objectContaining({ status: "FAILED", publicReplyError: expect.any(String) }) })
     );
   });
 });

@@ -78,6 +78,7 @@ interface SweepStat {
   alreadyReplied: number;
   enqueued: number;
   errors: string[];
+  rateLimited?: boolean;
 }
 
 function errMessage(error: unknown): string {
@@ -87,8 +88,34 @@ function errMessage(error: unknown): string {
   return "Unknown error";
 }
 
-/** One reconciliation pass across every active campaign. */
-export async function reconcileComments(): Promise<void> {
+// Meta codes meaning "you are calling too often": app, user, page, Instagram
+// account and custom-rate limits, plus the spam block.
+const RATE_LIMIT_CODES = new Set([4, 17, 32, 368, 613, 80002, 80006]);
+
+function isRateLimit(error: unknown): boolean {
+  return error instanceof MetaApiError && RATE_LIMIT_CODES.has(error.code);
+}
+
+// When each comment was last enqueued. With sweeps only seconds apart, a
+// comment whose job is still waiting (or just failed) would otherwise be
+// enqueued again on every sweep, burning its few send attempts at once.
+const lastEnqueuedAt = new Map<string, number>();
+
+/**
+ * One reconciliation pass across every active campaign. Returns whether Meta
+ * rate-limited a read, so the caller can slow down.
+ */
+export async function reconcileComments({
+  requeueAfterMs = 0,
+}: {
+  /** Do not enqueue the same comment again within this long. */
+  requeueAfterMs?: number;
+} = {}): Promise<{ rateLimited: boolean }> {
+  const guardNow = Date.now();
+  for (const [key, at] of lastEnqueuedAt) {
+    if (guardNow - at >= requeueAfterMs) lastEnqueuedAt.delete(key);
+  }
+  let rateLimited = false;
   const automations = await prisma.automation.findMany({
     where: { isActive: true },
     select: {
@@ -134,16 +161,17 @@ export async function reconcileComments(): Promise<void> {
         errors: [errMessage(error)],
       })
     );
+    rateLimited ||= stat.rateLimited ?? false;
     await recordSweep(automation.workspaceId, stat);
   }
 
   const old = oldSweepConfig();
-  if (old.lookbackDays <= 0) return;
+  if (old.lookbackDays <= 0) return { rateLimited };
   const now = Date.now();
-  if (now - lastOldSweepAt < old.intervalMs) return;
+  if (now - lastOldSweepAt < old.intervalMs) return { rateLimited };
   lastOldSweepAt = now;
   const oldSinceMs = now - old.lookbackDays * 24 * 60 * 60 * 1000;
-  if (oldSinceMs >= sinceMs) return;
+  if (oldSinceMs >= sinceMs) return { rateLimited };
 
   for (const automation of automations) {
     const stat = await sweepCampaign({
@@ -161,8 +189,10 @@ export async function reconcileComments(): Promise<void> {
         errors: [errMessage(error)],
       })
     );
+    rateLimited ||= stat.rateLimited ?? false;
     await recordSweep(automation.workspaceId, { ...stat, campaign: `${stat.campaign} (old comments)` });
   }
+  return { rateLimited };
 }
 
 async function sweepCampaign({
@@ -255,6 +285,7 @@ async function sweepCampaign({
       mediaIds.push(...media.map((m) => m.id));
     } catch (error) {
       stat.errors.push(`Media list: ${errMessage(error)}`);
+      if (isRateLimit(error)) stat.rateLimited = true;
     }
   }
   if (mediaIds.length === 0) return stat;
@@ -271,6 +302,7 @@ async function sweepCampaign({
       });
     } catch (error) {
       stat.errors.push(`Comments ${mediaId}: ${errMessage(error)}`);
+      if (isRateLimit(error)) stat.rateLimited = true;
       continue;
     }
 
@@ -341,7 +373,11 @@ async function sweepCampaign({
 
     // Oldest first, so whoever commented earliest gets answered first, capped.
     const fresh = needsAction
-      .filter((c) => !handledSet.has(c.id))
+      .filter(
+        (c) =>
+          !handledSet.has(c.id) &&
+          !lastEnqueuedAt.has(`${automation.id}:${c.id}`)
+      )
       .sort((a, b) => Date.parse(a.timestamp) - Date.parse(b.timestamp))
       .slice(0, oldBefore ? Math.max(0, oldBefore.maxPerSweep - stat.enqueued) : MAX_NEW_PER_SWEEP);
 
@@ -378,6 +414,7 @@ async function sweepCampaign({
       } else {
         await queue.add("process-comment", job);
       }
+      lastEnqueuedAt.set(`${automation.id}:${c.id}`, Date.now());
       stat.enqueued += 1;
     }
   }

@@ -343,6 +343,7 @@ async function answerOldCommentPublicly({
   const { commentId, commenterId, commenterName, commentText, mediaId } = job.data;
   if (
     existingLog?.status === "SENT" ||
+    existingLog?.status === "PUBLIC_REPLY" ||
     existingLog?.publicReplySentAt ||
     existingLog?.publicReplyDeliveryUnconfirmed
   ) {
@@ -374,7 +375,7 @@ async function answerOldCommentPublicly({
       commentText,
       commentId,
       matchedKeyword,
-      status: "FAILED",
+      status: "PENDING",
       errorMessage: OLD_COMMENT_NOTE,
     },
     update: {},
@@ -391,6 +392,8 @@ async function answerOldCommentPublicly({
     await prisma.dmLog.update({
       where,
       data: {
+        status: "PUBLIC_REPLY",
+        errorMessage: OLD_COMMENT_NOTE,
         publicReplySentAt: new Date(),
         publicReplyError: null,
         publicReplyDeliveryUnconfirmed: false,
@@ -405,6 +408,8 @@ async function answerOldCommentPublicly({
       .update({
         where,
         data: {
+          status: "FAILED",
+          errorMessage: formatError(error),
           publicReplyError: formatError(classifySendError(error)),
           publicReplyDeliveryUnconfirmed: !isConfirmedSendRejection(error),
         },

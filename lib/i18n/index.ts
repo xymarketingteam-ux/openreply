@@ -40,6 +40,7 @@ type MessageArgs<K extends MessageKey> = [Placeholders<K>] extends [never]
 const labels: Record<string, StaticMessageKey> = {
   ALL: "All",
   SENT: "Sent",
+  PUBLIC_REPLY: "Public reply",
   FAILED: "Failed",
   PENDING: "Pending",
   SKIPPED_RATE_LIMIT: "Rate limited",
