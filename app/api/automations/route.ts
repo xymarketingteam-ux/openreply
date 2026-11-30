@@ -245,6 +245,7 @@ export async function GET(request: NextRequest) {
     string,
     {
       sent: number;
+      publicReplies: number;
       skipped: number;
       failed: number;
       clicks: number;
@@ -255,6 +256,7 @@ export async function GET(request: NextRequest) {
   for (const automation of automationsWithReports) {
     analytics.set(automation.id, {
       sent: 0,
+      publicReplies: 0,
       skipped: 0,
       failed: 0,
       clicks: 0,
@@ -267,6 +269,7 @@ export async function GET(request: NextRequest) {
     if (!item) continue;
     const count = row._count._all;
     if (row.status === "SENT") item.sent += count;
+    if (row.status === "PUBLIC_REPLY") item.publicReplies += count;
     if (row.status === "FAILED") item.failed += count;
     if (row.status.startsWith("SKIPPED_")) item.skipped += count;
   }
@@ -297,6 +300,7 @@ export async function GET(request: NextRequest) {
     data: automationsWithReports.map((automation) => {
       const item = analytics.get(automation.id) ?? {
         sent: 0,
+        publicReplies: 0,
         skipped: 0,
         failed: 0,
         clicks: 0,

@@ -88,6 +88,7 @@ describe("campaign analytics helpers", () => {
       summarizeDmStatuses([
         { status: "SENT", _count: 20 },
         { status: "FAILED", _count: 2 },
+        { status: "PUBLIC_REPLY", _count: 75 },
         { status: "SKIPPED_RATE_LIMIT", _count: 3 },
         { status: "SKIPPED_PLAN_LIMIT", _count: 1 },
       ])

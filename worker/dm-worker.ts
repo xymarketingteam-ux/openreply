@@ -31,27 +31,48 @@ async function heartbeat() {
 void heartbeat();
 const heartbeatTimer = setInterval(() => void heartbeat(), HEARTBEAT_INTERVAL_MS);
 
+// Never enqueue the same comment twice within a minute, however fast we sweep.
+const REQUEUE_AFTER_MS = 60_000;
+// How long to pause reading when Meta says we are calling too often.
+const RATE_LIMIT_PAUSE_MS = 5 * 60_000;
+// Looking for a "next reel" does not need to be as fast as comments.
+const ATTACH_INTERVAL_MS = 60_000;
+let lastAttachAt = 0;
+let stopping = false;
+
 async function poll() {
+  let nextDelayMs = POLL_INTERVAL_MS;
   try {
-    const attached = await attachPendingNextReels();
-    if (attached.bound > 0 || attached.failedAccounts > 0) {
-      console.log("[DM Worker] Next-reel attachment:", attached);
+    if (Date.now() - lastAttachAt >= ATTACH_INTERVAL_MS) {
+      lastAttachAt = Date.now();
+      const attached = await attachPendingNextReels();
+      if (attached.bound > 0 || attached.failedAccounts > 0) {
+        console.log("[DM Worker] Next-reel attachment:", attached);
+      }
     }
-    await reconcileComments();
+    const { rateLimited } = await reconcileComments({
+      requeueAfterMs: REQUEUE_AFTER_MS,
+    });
+    if (rateLimited) {
+      nextDelayMs = Math.max(nextDelayMs, RATE_LIMIT_PAUSE_MS);
+      console.warn("[DM Worker] Meta rate limit hit; pausing comment sweeps");
+    }
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unknown error";
     console.error("[DM Worker] Comment reconciliation failed:", message);
   }
+  // Scheduled after the sweep finishes, so a slow sweep never overlaps the next.
+  if (!stopping) pollTimer = setTimeout(() => void poll(), nextDelayMs);
 }
 
-// Kick off one sweep shortly after boot, then on a fixed interval.
-setTimeout(() => void poll(), 10_000);
-const pollTimer = setInterval(() => void poll(), POLL_INTERVAL_MS);
+// First sweep shortly after boot; each sweep then schedules the next.
+let pollTimer = setTimeout(() => void poll(), 10_000);
 
 async function shutdown(signal: string) {
   console.log(`[DM Worker] ${signal} received, closing worker`);
   clearInterval(heartbeatTimer);
-  clearInterval(pollTimer);
+  stopping = true;
+  clearTimeout(pollTimer);
   await worker.close();
   process.exit(0);
 }

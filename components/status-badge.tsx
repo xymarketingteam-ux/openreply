@@ -8,6 +8,7 @@ import { useI18n } from "@/lib/i18n/provider";
 
 const statusConfig: Record<string, { text: string; label: StaticMessageKey }> = {
   SENT: { text: "text-success", label: "Sent" },
+  PUBLIC_REPLY: { text: "text-success", label: "Public reply" },
   FAILED: { text: "text-error", label: "Failed" },
   PENDING: { text: "text-warning", label: "Pending" },
   SKIPPED_DEDUP: { text: "text-muted", label: "Dedup" },

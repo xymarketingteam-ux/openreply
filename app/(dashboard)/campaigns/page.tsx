@@ -55,6 +55,7 @@ interface Campaign {
   }>;
   analytics: {
     sent: number;
+    publicReplies: number;
     skipped: number;
     failed: number;
     clicks: number;
@@ -482,6 +483,12 @@ export default function CampaignsPage() {
                   </span>
                   <span>·</span>
                   <span>{auto.analytics.sent} {t("sent")}</span>
+                  {auto.analytics.publicReplies > 0 && (
+                    <>
+                      <span>·</span>
+                      <span>{auto.analytics.publicReplies} {t("public replies")}</span>
+                    </>
+                  )}
                   <span>·</span>
                   <span>{auto.analytics.skipped} {t("skipped")}</span>
                   <span>·</span>

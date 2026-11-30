@@ -403,6 +403,8 @@ enum WorkspaceInvitationStatus {
 enum DmStatus {
   PENDING
   SENT
+  // No DM was possible (comment older than 7 days); answered publicly instead.
+  PUBLIC_REPLY
   FAILED
   SKIPPED_DEDUP
   SKIPPED_RATE_LIMIT
