@@ -4,9 +4,7 @@
       "workers": {
         "app/verify-request/page": {
           "moduleId": 84411,
-          "async": false,
-          "exportedName": "setLocale",
-          "filename": "lib/i18n/actions.ts"
+          "async": false
         }
       },
       "exportedName": "setLocale",

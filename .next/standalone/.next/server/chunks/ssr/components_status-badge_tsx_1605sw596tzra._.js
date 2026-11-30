@@ -1,0 +1,3 @@
+module.exports=[24017,a=>{"use strict";var b=a.i(87924),c=a.i(53678);let d={SENT:{text:"text-success",label:"Sent"},PUBLIC_REPLY:{text:"text-success",label:"Public reply"},FAILED:{text:"text-error",label:"Failed"},PENDING:{text:"text-warning",label:"Pending"},SKIPPED_DEDUP:{text:"text-muted",label:"Dedup"},SKIPPED_RATE_LIMIT:{text:"text-warning",label:"Rate limited"},SKIPPED_PLAN_LIMIT:{text:"text-warning",label:"Skipped"},SKIPPED_NO_MATCH:{text:"text-muted",label:"No match"}};a.s(["f",0,function({status:a}){let{t:e}=(0,c.useI18n)(),f=d[a]??d.PENDING;return(0,b.jsx)("span",{className:`shrink-0 whitespace-nowrap text-sm ${f.text}`,children:e(f.label)})}])}];
+
+//# sourceMappingURL=components_status-badge_tsx_1605sw596tzra._.js.map

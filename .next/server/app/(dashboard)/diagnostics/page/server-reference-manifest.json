@@ -4,9 +4,7 @@
       "workers": {
         "app/(dashboard)/diagnostics/page": {
           "moduleId": 77461,
-          "async": false,
-          "exportedName": "setLocale",
-          "filename": "lib/i18n/actions.ts"
+          "async": false
         }
       },
       "exportedName": "setLocale",

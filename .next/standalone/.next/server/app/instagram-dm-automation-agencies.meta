@@ -7,9 +7,28 @@
   "segmentPaths": [
     "/_tree",
     "/_full",
-    "/instagram-dm-automation-agencies/__PAGE__",
-    "/instagram-dm-automation-agencies",
-    "/_index",
-    "/_head"
-  ]
+    "/instagram-dm-automation-agencies/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/0e7160396e7f0750a69deeefe6680148e75c1e984a5fd018888951844a623e55/$/instagram-dm-automation-agencies",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/instagram-dm-automation-agencies/page"
+    },
+    "isFallback": false
+  }
 }

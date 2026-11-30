@@ -4,9 +4,7 @@
       "workers": {
         "app/(dashboard)/logs/page": {
           "moduleId": 92951,
-          "async": false,
-          "exportedName": "setLocale",
-          "filename": "lib/i18n/actions.ts"
+          "async": false
         }
       },
       "exportedName": "setLocale",

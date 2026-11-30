@@ -4,9 +4,7 @@
       "workers": {
         "app/reports/[shareSlug]/page": {
           "moduleId": 622,
-          "async": false,
-          "exportedName": "setLocale",
-          "filename": "lib/i18n/actions.ts"
+          "async": false
         }
       },
       "exportedName": "setLocale",

@@ -7,9 +7,28 @@
   "segmentPaths": [
     "/_tree",
     "/_full",
-    "/comment-link-automation/__PAGE__",
-    "/comment-link-automation",
-    "/_index",
-    "/_head"
-  ]
+    "/comment-link-automation/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/39d19a496f5c95f0f770b9b9c3e86a7936d0ec4be7c9027933492f6f17ccfbdb/$/comment-link-automation",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/comment-link-automation/page"
+    },
+    "isFallback": false
+  }
 }

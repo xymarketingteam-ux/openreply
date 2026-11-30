@@ -4,9 +4,7 @@
       "workers": {
         "app/(dashboard)/campaigns/import/page": {
           "moduleId": 40710,
-          "async": false,
-          "exportedName": "setLocale",
-          "filename": "lib/i18n/actions.ts"
+          "async": false
         }
       },
       "exportedName": "setLocale",
